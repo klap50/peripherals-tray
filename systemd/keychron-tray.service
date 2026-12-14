@@ -1,0 +1,13 @@
+[Unit]
+Description=Keychron Battery System Tray Indicator
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/home/klap/.local/bin/keychron-tray.py
+Restart=on-failure
+RestartSec=5s
+Environment=GDK_BACKEND=wayland
+
+[Install]
+WantedBy=default.target
